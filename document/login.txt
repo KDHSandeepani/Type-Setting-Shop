@@ -1,0 +1,32 @@
+        if (u_name.getText().isEmpty() || u_password.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter the User Name and Password");
+        } else if (login_combo.getSelectedIndex() == 1) {
+            String Query = "SELECT * FROM user_tbl WHERE u_name='" + u_name.getText() + "' and u_password='" + u_password.getText() + "' ";
+            try {
+                con = (Connection) DriverManager.getConnection("jdbc:mysql://localhost:3306/desktop_bookiee_bookstore?autoReconnect=false&useSSL=false", "root", "");
+                pst = con.createStatement();
+                rs = pst.executeQuery(Query);
+                if (rs.next()) {
+                    new sellar().setVisible(true);
+                    this.dispose();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Wrong User Name and Password");
+                    u_name.setText("");
+                    u_password.setText("");
+                }
+
+            } catch (Exception e) {
+            }
+        } else {
+            if (u_name.getText().equals("Admin") && u_password.getText().equals("Password")) {
+                new books().setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(this, "Contact The Admin");
+                u_name.setText("");
+                u_password.setText("");
+            }
+        }
+
+
+    }

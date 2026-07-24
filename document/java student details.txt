@@ -1,0 +1,641 @@
+
+import java.awt.HeadlessException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
+
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+/**
+ *
+ * @author USER
+ */
+public class student extends javax.swing.JFrame {
+    
+    Connection con = new DBConnect().getConnection();
+
+    /**
+     * Creates new form student
+     */
+    public student() {
+        initComponents();
+        show_Details_JTable1("SELECT * FROM student");
+    }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jTextField_F_NAME = new javax.swing.JTextField();
+        jTextField_ID = new javax.swing.JTextField();
+        jTextField_L_NAME = new javax.swing.JTextField();
+        jTextField_AGE = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jinsert = new javax.swing.JButton();
+        jupdate = new javax.swing.JButton();
+        jdelete = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setBackground(new java.awt.Color(255, 51, 51));
+
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel1.setText("Student Details Form");
+
+        jLabel2.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel2.setText("ID");
+
+        jLabel3.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel3.setText("First Name");
+
+        jLabel4.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel4.setText("Last Name");
+
+        jLabel5.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel5.setText("Age");
+
+        jTextField_ID.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField_IDActionPerformed(evt);
+            }
+        });
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "First Name", "Last Name", "Age"
+            }
+        ));
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(jTable1);
+
+        jinsert.setBackground(new java.awt.Color(102, 102, 102));
+        jinsert.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Desktop\\icons\\add.png")); // NOI18N
+        jinsert.setText("Insert");
+        jinsert.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jinsertActionPerformed(evt);
+            }
+        });
+
+        jupdate.setBackground(new java.awt.Color(102, 102, 102));
+        jupdate.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Desktop\\icons\\refresh.png")); // NOI18N
+        jupdate.setText("Update");
+        jupdate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jupdateActionPerformed(evt);
+            }
+        });
+
+        jdelete.setBackground(new java.awt.Color(102, 102, 102));
+        jdelete.setIcon(new javax.swing.ImageIcon("C:\\Users\\USER\\Desktop\\icons\\delete.png")); // NOI18N
+        jdelete.setText("Delete");
+        jdelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jdeleteActionPerformed(evt);
+            }
+        });
+
+        jButton4.setBackground(new java.awt.Color(102, 102, 102));
+        jButton4.setText("Clear");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
+
+        jButton5.setBackground(new java.awt.Color(102, 102, 102));
+        jButton5.setText("Delete_Table");
+
+        jButton6.setBackground(new java.awt.Color(102, 102, 102));
+        jButton6.setText("Next");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel3))
+                .addGap(29, 29, 29)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jTextField_F_NAME, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTextField_L_NAME, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTextField_AGE, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jTextField_ID, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(37, 37, 37)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 352, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(137, 137, 137)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jinsert)
+                                .addGap(46, 46, 46)
+                                .addComponent(jupdate)
+                                .addGap(53, 53, 53)
+                                .addComponent(jdelete))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(159, 159, 159)
+                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(7, 7, 7)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jButton4)
+                            .addComponent(jButton5))))
+                .addContainerGap(48, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(6, 6, 6)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(jTextField_ID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel3)
+                            .addComponent(jTextField_F_NAME, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(jTextField_L_NAME, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel5)
+                            .addComponent(jTextField_AGE, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jinsert)
+                    .addComponent(jupdate)
+                    .addComponent(jdelete)
+                    .addComponent(jButton4))
+                .addGap(40, 40, 40)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(46, 46, 46))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        pack();
+    }// </editor-fold>                        
+
+    private void jTextField_IDActionPerformed(java.awt.event.ActionEvent evt) {                                              
+        // TODO add your handling code here:
+                if (jText.getText().isEmpty()) {
+            
+            // IF NOT SEARCHING SHOW ALL DATA IN THE TABLE
+            show_details_jTable("SELECT * FROM student");
+        } else {
+            
+            // GET THE DATABASE COLUMN TO A VARIABLE
+            String key = jComboBox.getSelectedItem().toString();
+            
+            // GET THE SEARCH VALUE TO A VARIABLE
+            String value = jText.getText();
+            
+            // VIEW DETAILS WITH THE SEARCH QUERY (SELECT QUERY)
+            show_details_jTable("SELECT * FROM student WHERE " + key + " LIKE '%" + value + "%'");
+        }
+    }                                             
+
+    private void jinsertActionPerformed(java.awt.event.ActionEvent evt) {                                        
+        /*show_Details_JTable1();
+        if (validateData(1)) {
+            String query = "INSERT INTO `student`(`Id`, `first_Name`, `last_Name`, `age`) VALUES (null,'" + jTextField_F_NAME.getText() + "','" + jTextField_L_NAME.getText() + "' ,'" + jTextField_AGE.getText() + "')";
+            executeSQLQuery(query, "Inserted");
+        }*/
+        
+         if (validateData(1)) {
+            
+            try {
+            
+                
+                PreparedStatement pstmt;
+                
+                String query = "INSERT INTO student VALUES (null,?,?,?)";
+                
+       
+                pstmt = con.prepareStatement(query);
+                
+                // SETTING DATA TO PREPARED STATEMENT
+                pstmt.setString(1, jTextField_F_NAME.getText().trim());
+                pstmt.setString(2, jTextField_F_NAME.getText().trim());
+                pstmt.setString(3, jTextField_AGE.getText().trim());
+                
+                // EXECUTING THE STATEMENT
+                pstmt.execute();
+                
+                // DISPLAY SUCCESS MESSAGE
+                JOptionPane.showMessageDialog(this, "Student Added");
+                
+                // UPDATE TABLE TO VIEW LATEST DATA
+                show_Details_JTable1("SELECT * FROM student");
+                
+            // CATCH IF ANY ERROR CAUSE
+            } catch (HeadlessException | SQLException e) {
+                
+                // DISPLAY ERROR TO USER 
+                JOptionPane.showMessageDialog(this, "Error : " + e.getMessage());
+            }
+        }
+    }                                       
+
+    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {                                     
+        int i = jTable1.getSelectedRow();
+        TableModel model = jTable1.getModel();
+
+        jTextField_ID.setText(model.getValueAt(i, 0).toString());
+        jTextField_F_NAME.setText(model.getValueAt(i, 1).toString());
+        jTextField_L_NAME.setText(model.getValueAt(i, 2).toString());
+        jTextField_AGE.setText(model.getValueAt(i, 3).toString());
+        
+    }                                    
+
+    private void jupdateActionPerformed(java.awt.event.ActionEvent evt) {                                        
+        /*show_Details_JTable1();
+        if (validateData(2)) {
+            String query = "UPDATE `student` SET `first_Name`='" + jTextField_F_NAME.getText() + "',`last_Name`='" + jTextField_L_NAME.getText() + "',`age`='" + jTextField_AGE.getText() + "' WHERE `Id`='" + jTextField_ID.getText() + "'";
+            executeSQLQuery(query, "Updated");
+        }*/
+        
+                if (validateData(2)) {
+            
+            try {
+                
+                // CREATE A PREPARED STATEMENT OBJECT
+                PreparedStatement pstmt;
+                
+                // CREATE THE BASE UPDATE QUERY
+                String query = "UPDATE student SET first_name=?, last_name=?, age=? WHERE id=?";
+                
+                // INITIALIZE THE PREPARED STATEMENT OBJECT
+                pstmt = con.prepareStatement(query);
+                
+                // SETTING DATA TO PREPARED STATEMENT
+                pstmt.setString(1, jTextField_F_NAME.getText().trim());
+                pstmt.setString(2, jTextField_L_NAME.getText().trim());
+                pstmt.setString(3, jTextField_AGE.getText().trim());
+                pstmt.setString(4, jTextField_ID.getText().trim());
+                
+                // EXECUTING THE STATEMENT
+                pstmt.execute();
+                
+                // DISPLAY SUCCESS MESSAGE
+                JOptionPane.showMessageDialog(this, "Student Updated");
+                
+                // UPDATE TABLE TO VIEW LATEST DATA
+                show_Details_JTable1("SELECT * FROM student");
+                
+            // CATCH IF ANY ERROR CAUSE
+            } catch (HeadlessException | SQLException e) {
+                
+                // DISPLAY ERROR TO USER 
+                JOptionPane.showMessageDialog(this, "Error : " + e.getMessage());
+            }
+        }
+    }                                       
+
+    private void jdeleteActionPerformed(java.awt.event.ActionEvent evt) {                                        
+        /*show_Details_JTable1("SELECT * FROM student");
+        if (validateData(3)) {
+            String query = "DELETE FROM `student` WHERE Id ='" + jTextField_ID.getText() + "'";
+            executeSQLQuery(query, "Delete");
+        }*/
+        
+         if (jTextField_ID.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter ID");
+            return;
+        }
+        
+        try {
+            
+            // CREATE A PREPARED STATEMENT OBJECT
+            PreparedStatement pstmt;
+            
+            // CREATE THE BASE DELETE QUERY
+            String query = "DELETE FROM student WHERE id=?";
+            
+            // INITIALIZE THE PREPARED STATEMENT OBJECT
+            pstmt = con.prepareStatement(query);
+            
+            // SETTING DATA TO PREPARED STATEMENT
+            pstmt.setString(1, jTextField_ID.getText().trim());
+            
+            // EXECUTING THE STATEMENT
+            pstmt.execute();
+            
+            // DISPLAY SUCCESS MESSAGE
+            JOptionPane.showMessageDialog(this, "Student Deleted");
+            
+            // UPDATE TABLE TO VIEW LATEST DATA
+            show_Details_JTable1("SELECT * FROM student");
+            
+        // CATCH IF ANY ERROR CAUSE
+        } catch (HeadlessException | SQLException e) {
+            
+            // DISPLAY ERROR TO USER 
+            JOptionPane.showMessageDialog(this, "Error : " + e.getMessage());
+        }
+    }                                       
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {                                         
+
+       /* jTextField_ID.setText("");
+        jTextField_F_NAME.setText("");
+        jTextField_L_NAME.setText("");
+        jTextField_AGE.setText("");*/
+       
+              jTextField_ID.setText("");
+        jTextField_F_NAME.setText("");
+           jTextField_L_NAME.setText("");
+        jTextField_AGE.setText("");
+
+    }                                        
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(student.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(student.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(student.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(student.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        /*java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new student().setVisible(true);
+            }
+        });*/
+                try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(StudentDetails.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        
+        // LOAD THE FRAME CONSTRUCTOR
+        java.awt.EventQueue.invokeLater(() -> {
+            new StudentDetails().setVisible(true);
+        });
+    }
+
+
+    public ArrayList<St> getStList(String query) {
+       /* ArrayList<St> StudentList = new ArrayList();
+        Connection con = getConnection();
+        String quary = "SELECT * FROM student";
+        Statement st;
+        ResultSet rs;
+
+        try {
+            st = con.createStatement();
+            rs = st.executeQuery(quary);
+
+            St user;
+            while (rs.next()) {
+                user = new St(rs.getInt("Id"), rs.getString("first_Name"), rs.getString("last_Name"), rs.getInt("age"));
+                StudentList.add(user);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return StudentList;*/
+       
+             ArrayList<Student> userList = new ArrayList();
+        
+        // CREATE VARIABLES FOR RETRIVE DATA
+        Statement st;
+        ResultSet rs;
+        
+        try {
+            
+            // INITIALIZE VARIABLES
+            st = con.createStatement();
+            rs = st.executeQuery(query);
+            
+            // CREATE A DATA MODEL OBJECT
+            Student students;
+            
+            // GET ALL DATA TO ARRAYLIST WITH WHILE LOOP
+            while (rs.next()) {
+                
+                // ADD DATA TO THE MODEL AND THEN ADD THE MODEL TO THE ARRAY LIST
+                students = new Student(rs.getInt(1), rs.getString(2), rs.getString(3), rs.getInt(4));
+                userList.add(students);
+            }
+            
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+        
+        // RETURN THE ARRAYLIST TO USE
+        return userList;
+    }
+
+
+    public void show_Details_JTable1(String query) {
+        /*ArrayList<St> list = getStList();
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        Object[] col = new Object[4];
+        model.setRowCount(0);
+        for (int i = 0; i < list.size(); i++) {
+            col[0] = list.get(i).getId();
+            col[1] = list.get(i).getF_name();
+            col[2] = list.get(i).getL_name();
+            col[3] = list.get(i).getAge();
+
+            model.addRow(col);
+        }*/
+        
+        ArrayList<Student> list = getStudentList(query);
+        
+        // CREATE TABLE MODEL
+        DefaultTableModel model = (DefaultTableModel) jTable.getModel();
+        
+        // CREAET OBJECT TO SET DATA TEMPORARALY
+        Object[] col = new Object[4];
+        
+        // CLEAR TABLE DATA TO BEGIN WITH 0
+        model.setRowCount(0);
+
+        // ADD DATA TO TABLE ROW BY ROW 
+        for (int i = 0; i < list.size(); i++) {
+            col[0] = list.get(i).getId();
+            col[1] = list.get(i).getFname();
+            col[2] = list.get(i).getLname();
+            col[3] = list.get(i).getAge();
+
+            model.addRow(col);
+        }
+    }
+
+    }
+
+
+    private boolean validateData(int x) {
+      /*  if (x == 2) {
+            if (jTextField_ID.getText().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Enter ID");
+                return false;
+            }
+        }
+        if (jTextField_F_NAME.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter Your First Name");
+            return false;
+        }
+        if (jTextField_L_NAME.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter Your Last Name");
+            return false;
+        }
+        if (jTextField_AGE.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter Your Age");
+            return false;
+        }
+        if (x == 1) {
+            String Query = "SELECT * FROM student WHERE first_Name='" + jTextField_F_NAME.getText()
+                    + "' AND last_Name='" + jTextField_L_NAME.getText()
+                    + "' AND age=" + jTextField_AGE.getText();
+            if (getStList(Query).size() >= 1) {
+                JOptionPane.showMessageDialog(this, "This record is already exsist");
+                return false;
+            }
+        }
+        return true;*/
+
+ if (x == 2) {
+            if (jId.getText().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Enter ID");
+                return false;
+            }
+        }
+        ArrayList<Student> data = getStudentList("SELECT * FROM student WHERE id='" + jId.getText() + "'");
+        if (data.size() == 1) {
+            JOptionPane.showMessageDialog(this, "This ID has inserted already!");
+            return false;
+        }
+
+        if (jFname.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter First Name");
+            return false;
+        }
+        if (!Pattern.matches("[A-Z a-z]+", jFname.getText())) {
+            JOptionPane.showMessageDialog(this, "Invalid First Name");
+            return false;
+        }
+        if (jLname.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter Last Name");
+            return false;
+        }
+        if (!Pattern.matches("[A-Z a-z]+", jLname.getText())) {
+            JOptionPane.showMessageDialog(this, "Invalid Last Name");
+            return false;
+        }
+        if (jAge.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Enter Age");
+        }
+        if (!Pattern.matches("[0-9]+", jAge.getText())) {
+            JOptionPane.showMessageDialog(this, "Invalid Age Name");
+            return false;
+    }
+
+
+    // Variables declaration - do not modify                     
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTextField jTextField_AGE;
+    private javax.swing.JTextField jTextField_F_NAME;
+    private javax.swing.JTextField jTextField_ID;
+    private javax.swing.JTextField jTextField_L_NAME;
+    private javax.swing.JButton jdelete;
+    private javax.swing.JButton jinsert;
+    private javax.swing.JButton jupdate;
+    // End of variables declaration                   
+
+
+}

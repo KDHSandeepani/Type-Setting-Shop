@@ -1,0 +1,57 @@
+*{
+   margin: 0;
+   padding: 0;
+   font-family: Times New Roman;
+   box-sizing: border-box;
+}
+.account-page{
+    height: 200vh;
+    display: grid;
+    place-items:center;
+    background: url(img/html_table.jpg);
+    height: 200%;
+    width: 100%;
+    background-repeat: no-repeat;
+}
+/*----table-style--*/
+table{
+    width: 600px;
+    box-shadow: -1px 12px 12px -6px rgba(0,0,0,0.5);
+}
+table,td,th{
+    padding: 7px;
+    border: 1px solid lightgray;
+    border-collapse: collapse;
+    text-align: center;
+    cursor: pointer;
+}
+td{
+    font-size: 18px;
+}
+th{
+    background-color: blue;
+    color: white;
+}
+tr:nth-child(odd){
+    background-color: lightblue;
+}
+
+tr:nth-child(odd):hover{
+    background-color: dodgerblue;
+    color: blue;
+    transform: scale(1.1);
+    transition: transform 200ms ease-in;
+}
+tr:nth-child(even){
+    background-color: #eded;
+}
+
+tr:nth-child(even):hover{
+    background-color: lightskyblue;
+    color: blueviolet;
+    transform: scale(1.1);
+    transition: transform 200ms ease-in;
+}
+
+
+
